@@ -4,3 +4,6 @@
 
 /data*
 __pycache__/
+
+# codecarbon scratch file (raw powermetrics dump, overwritten each reading)
+experiments/powermetrics_log.txt
