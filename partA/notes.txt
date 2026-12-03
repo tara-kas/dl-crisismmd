@@ -1,0 +1,6 @@
+For environmental considerations, availble pre-trained embeddings exist but in the wrong dimensions so using them 
+but having to map from those dimensions to our dimensions is already computationally expensive and not guaranteed to work 
+so we deicded to take the more certain approach of just building the model and training it from scratch 
+
+
+make sure to implement early stopping with validation + l1 and l2 penalisation to avoid overfitiing
