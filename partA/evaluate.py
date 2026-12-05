@@ -18,6 +18,7 @@ from models import BiLSTM, FusionModel, ImageClassifier, TextCNN
 
 EXPERIMENTS = ROOT / "partA" / "experiments" / "tara"
 LOG = EXPERIMENTS / "experiment_log.csv"
+
 CLASS_NAMES = ["not_informative", "informative"]        # index = label id (see data.LABELS)
 
 
