@@ -90,7 +90,7 @@ def main():
             modality = 'fusion'        
         run['n_examples'] = len(train_df)
         
-        out = ROOT / 'experiments' / run['exp_id']
+        out = ROOT / 'partA' / 'experiments' / 'tara' / run['exp_id']
         
         summary = fit(model, train_loader, val_loader, vocab, device, modality,
                       out, args.model, args.seed, epochs=args.epochs,

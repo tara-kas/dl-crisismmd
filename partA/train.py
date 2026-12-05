@@ -32,20 +32,24 @@ def forward_batch(model, text, images, modality, device):
 def train_epoch(model, loader, optimizer, criterion, device,
                 modality, l1_lambda=0.0):
     model.train()
-    total_loss = 0.0
+    ce_sum, l1_sum = 0.0, 0.0
     for text, images, labels in loader:
         labels = labels.to(device, dtype=torch.long)
         optimizer.zero_grad()
         logits = forward_batch(model, text, images, modality, device)
-        loss = criterion(logits, labels)
+        ce = criterion(logits, labels)
+        loss = ce
         if l1_lambda > 0:
-            l1 = sum(p.abs().sum() for p in model.parameters()
-                     if p.requires_grad)
-            loss = loss + l1_lambda * l1
+            l1 = l1_lambda * sum(p.abs().sum() for p in model.parameters()
+                                 if p.requires_grad)
+            loss = ce + l1
+            l1_sum += l1.item() * labels.size(0)
         loss.backward()
         optimizer.step()
-        total_loss += loss.item() * labels.size(0)
-    return total_loss / len(loader.dataset)
+        ce_sum += ce.item() * labels.size(0)
+    n = len(loader.dataset)
+    # cross-entropy is comparable with val_loss; the L1 term is logged on its own
+    return ce_sum / n, l1_sum / n
 
 
 @torch.no_grad()
@@ -85,12 +89,15 @@ def fit(model, train_loader, val_loader, vocab, device, modality,
     start = time.perf_counter()
 
     for epoch in range(1, epochs + 1):
-        train_loss = train_epoch(model, train_loader, optimizer, criterion,
-                                 device, modality, l1_lambda)
+        train_ce, train_l1 = train_epoch(model, train_loader, optimizer, criterion,
+                                         device, modality, l1_lambda)
         metrics = validate(model, val_loader, criterion, device, modality)
-        history.append({'epoch': epoch, 'train_loss': train_loss, **metrics})
+        history.append({'epoch': epoch, 'train_ce': train_ce,
+                        'train_l1': train_l1, 'train_total': train_ce + train_l1,
+                        **metrics})
         score = metrics['val_macro_f1']
-        print(f'Epoch {epoch:02d} | train loss {train_loss:.4f} | '
+        print(f'Epoch {epoch:02d} | train CE {train_ce:.4f} | '
+              f'L1 {train_l1:.4f} | '
               f'val loss {metrics["val_loss"]:.4f} | macro-F1 {score:.4f}')
         if score > best_f1:
             best_f1, best_epoch = score, epoch

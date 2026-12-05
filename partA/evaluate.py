@@ -1,5 +1,5 @@
 # test-set evaluation for trained Part A models, plus a summary across seeds
-#   python evaluate.py --run-dir experiments/<exp_id>     score one trained run on the test set
+#   python evaluate.py --run-dir partA/experiments/tara/<exp_id>     score one trained run on the test set
 #   python evaluate.py --aggregate                        mean +- std over seeds, per model (needs scored runs)
 import argparse
 import json
@@ -16,7 +16,7 @@ from features import load_features
 from train import forward_batch
 from models import ImageClassifier
 
-EXPERIMENTS = ROOT / "experiments"
+EXPERIMENTS = ROOT / "partA" / "experiments" / "tara"
 LOG = EXPERIMENTS / "experiment_log.csv"
 CLASS_NAMES = ["not_informative", "informative"]        # index = label id (see data.LABELS)
 
@@ -121,7 +121,7 @@ def aggregate():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-dir", help="experiments/<exp_id> folder containing best.pt")
+    ap.add_argument("--run-dir", help="partA/experiments/tara/<exp_id> folder containing best.pt")
     ap.add_argument("--aggregate", action="store_true", help="summarise all scored final runs")
     ap.add_argument("--device", choices=["cpu", "cuda", "mps"], default="cpu")
     ap.add_argument("--no-track", action="store_true", help="skip energy logging (for debugging)")
