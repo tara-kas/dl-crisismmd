@@ -9,4 +9,4 @@ __pycache__/
 notes.txt
 
 # CodeCarbon scratch file
-experiments/powermetrics_log.txt
+partA/experiments/tara/powermetrics_log.txt
