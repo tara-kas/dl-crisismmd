@@ -22,8 +22,7 @@ import torch.nn.functional as F
 from torch.nn.utils.rnn import pack_padded_sequence
 
 
-class TextCNN(nn.Modue):
-
+class TextCNN(nn.Module):
     def __init__(self, 
                  vocab_size,
                  num_classes, 
@@ -50,7 +49,7 @@ class TextCNN(nn.Modue):
             nn.Conv1d(
                 in_channels=embedding_dim,
                 out_channels=num_filters,
-                kernel_size=kernel_sizes
+                kernel_size=k
             )
             for k in kernel_sizes
         ])
@@ -73,7 +72,7 @@ class TextCNN(nn.Modue):
         lengths = (x != self.padding_idx).sum(dim=1)
 
         # embedding lookup (B,64) --> (B, 64, 128)
-        x = self.embedding
+        x = self.embedding(x)
 
         # rearranging dimensions for conv1d 
         # B, 64, 128 --> B, 64, 128 
@@ -89,7 +88,7 @@ class TextCNN(nn.Modue):
             # valid convolutions positions
             valid_lengths = (lengths - k + 1).clamp(min=1)
 
-            positions = torch.arrange(
+            positions = torch.arange(
                 features.size(2),
                 device=features.device
             )
@@ -102,9 +101,11 @@ class TextCNN(nn.Modue):
                 float("-inf")
             )
 
-            # gloabl max pooling 
+            # Global max pooling
+            pooled = features.max(dim=2).values
+
             pooled = pooled.masked_fill(
-                (lengths==0).unsqueeze(1), 
+                (lengths == 0).unsqueeze(1),
                 0.0
             )
 
@@ -113,10 +114,12 @@ class TextCNN(nn.Modue):
         # concat features from all convolutions
         features = torch.cat(pooled_features, dim=1)
 
-    def forward(self, x):
-        x = self.extract_features
+        return features
 
-        x = self.dropout
+    def forward(self, x):
+        x = self.extract_features(x)
+
+        x = self.dropout(x)
 
         x = self.fc(x)
 
@@ -133,7 +136,7 @@ class BiLSTM(nn.Module):
                  dropout=0.5,
                  padding_idx=0
     ):
-        super().__init__
+        super().__init__()
 
         self.padding_idx = padding_idx
 
