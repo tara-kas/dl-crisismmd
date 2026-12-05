@@ -176,7 +176,7 @@ class BiLSTM(nn.Module):
         # updates its embedding sequentially so that it wont keep updating them 
         # for 0 (being equivelant to padding)
         # finds lengths of tweets
-        lengths = (x != self.padding_idx.sum(dim=1))
+        lengths = (x != self.padding_idx).sum(dim=1)
 
         # embedding lookup --> retrieving the embedding vector 
         # corresponding to a token ID
@@ -235,4 +235,68 @@ class BiLSTM(nn.Module):
         x = self.fc(x)
         return x
 
-    
+
+class ImageClassifier(nn.Module):
+
+    def __init__(self, input_dim=512, num_classes=2):
+        super().__init__()
+
+        self.fc = nn.Linear(input_dim, num_classes)
+
+    def forward(self, x):
+        return self.fc(x)
+
+
+class FusionModel(nn.Module):
+
+    def __init__(
+        self,
+        text_model,
+        image_dim=512,
+        text_dim=300,
+        hidden_dim=128,
+        num_classes=2,
+        dropout=0.5
+    ):
+        super().__init__()
+
+        self.text_model = text_model
+
+        # Freeze the unused text-only classification layer
+        for p in self.text_model.fc.parameters():
+            p.requires_grad = False
+
+        # Ensure both text architectures produce
+        # the same feature dimension
+        self.text_projection = (
+            nn.Identity()
+            if text_model.feature_dim == text_dim
+            else nn.Linear(text_model.feature_dim, text_dim)
+        )
+
+        # Small MLP classifier
+        self.mlp = nn.Sequential(
+            nn.Linear(image_dim + text_dim, hidden_dim),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(hidden_dim, num_classes)
+        )
+
+    def forward(self, text, image_features):
+
+        # Extract text representation
+        text_features = self.text_model.extract_features(text)
+
+        # Standardise text feature dimension
+        text_features = self.text_projection(text_features)
+
+        # Concatenate image and text features
+        combined = torch.cat(
+            (image_features, text_features),
+            dim=1
+        )
+
+        # Classification
+        output = self.mlp(combined)
+
+        return output
