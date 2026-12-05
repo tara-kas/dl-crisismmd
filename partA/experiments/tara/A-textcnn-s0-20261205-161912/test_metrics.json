@@ -1,0 +1,34 @@
+{
+  "n_examples": 1534,
+  "test_macro_f1": 0.7830645412980042,
+  "test_accuracy": 0.8109517601043025,
+  "per_class": {
+    "not_informative": {
+      "precision": 0.7229166666666667,
+      "recall": 0.6884920634920635,
+      "f1": 0.7052845528455285,
+      "support": 504
+    },
+    "informative": {
+      "precision": 0.8510436432637571,
+      "recall": 0.870873786407767,
+      "f1": 0.8608445297504799,
+      "support": 1030
+    }
+  },
+  "confusion_matrix": [
+    [
+      347,
+      157
+    ],
+    [
+      133,
+      897
+    ]
+  ],
+  "model": "textcnn",
+  "seed": 0,
+  "best_epoch": 7,
+  "val_macro_f1": 0.7852356824811915,
+  "run_dir": "A-textcnn-s0-20261205-161912"
+}
