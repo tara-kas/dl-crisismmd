@@ -1,0 +1,2 @@
+model,seed,epochs_completed,best_epoch,val_macro_f1,trainable_parameters,training_time_s,lr,l1_lambda,l2_lambda,batch_size,max_epochs,patience,device
+bilstm,0,10,7,0.7693234233135415,1621762,33.352549375005765,0.001,1e-06,0.001,64,20,3,cpu
