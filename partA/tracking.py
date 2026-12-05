@@ -13,20 +13,19 @@ import platform
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
-
+from codecarbon.core import powermetrics, resource_tracker
 import codecarbon
 from codecarbon import OfflineEmissionsTracker
-from codecarbon.core import powermetrics, resource_tracker
 
 # Apple Silicon: codecarbon 3.3.3 always picks its cpu_load estimate (CPU% x 85 W default) before
 # trying powermetrics, so real M1 CPU+GPU power is never read. If passwordless `sudo powermetrics`
 # is set up, skip that estimate so codecarbon measures via powermetrics instead.
 # Relies on codecarbon internals: re-check if the pinned version changes.
-if powermetrics.is_powermetrics_available():
-    resource_tracker.ResourceTracker._setup_cpu_load_fast = lambda self, model: False
+#if powermetrics.is_powermetrics_available():
+#    resource_tracker.ResourceTracker._setup_cpu_load_fast = lambda self, model: False
 
 ROOT = Path(__file__).resolve().parent.parent
-LOG_DIR = ROOT / "experiments"
+LOG_DIR = ROOT / "experiments/Artemis"
 LOG = LOG_DIR / "experiment_log.csv"
 COUNTRY = "GBR"     # UK laptops -> CodeCarbon's UK annual-average grid intensity
 
@@ -63,9 +62,18 @@ def track_run(tag, *, part, task, stage, run_type, model, **fields):
     run = dict(fields, exp_id=new_exp_id(part, tag), part=part, task=task, stage=stage,
                run_type=run_type, model=model, started_at=datetime.now().isoformat(timespec="seconds"),
                status="completed")
-    tracker = OfflineEmissionsTracker(country_iso_code=COUNTRY, project_name=run["exp_id"],
-                                      output_dir=str(LOG_DIR), output_file="codecarbon_raw.csv",
-                                      log_level="error", measure_power_secs=5)
+    #tracker = OfflineEmissionsTracker(country_iso_code=COUNTRY, project_name=run["exp_id"],
+    #                                  output_dir=str(LOG_DIR), output_file="codecarbon_raw.csv",
+    #                                  log_level="error", measure_power_secs=5)
+    tracker = OfflineEmissionsTracker(
+        country_iso_code=COUNTRY,
+        project_name=run["exp_id"],
+        output_dir=str(LOG_DIR),
+        output_file="codecarbon_raw.csv",
+        log_level="error",
+        measure_power_secs=5,
+        force_mode_cpu_load=True
+    )
     print(f"[tracking] start {run['exp_id']}")
     tracker.start()
     try:

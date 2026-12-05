@@ -16,8 +16,9 @@ from features import load_features
 from train import forward_batch
 from models import ImageClassifier
 
-EXPERIMENTS = ROOT / "experiments"
+EXPERIMENTS = ROOT / "experiments/Artemis"
 LOG = EXPERIMENTS / "experiment_log.csv"
+
 CLASS_NAMES = ["not_informative", "informative"]        # index = label id (see data.LABELS)
 
 
