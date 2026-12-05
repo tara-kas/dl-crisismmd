@@ -1,5 +1,5 @@
 # energy / emissions tracking for every run (environmental impact guidance, sections 2-5)
-# wrap ONE logically distinct run in track_run(); it appends one row to experiments/experiment_log.csv
+# wrap ONE logically distinct run in track_run(); it appends one row to partA/experiments/tara/experiment_log.csv
 #
 #   with track_run("feat", part="A", task="both", stage="feature_extraction",
 #                  run_type="final", model="resnet18-frozen") as run:
@@ -25,7 +25,7 @@ from codecarbon import OfflineEmissionsTracker
 #    resource_tracker.ResourceTracker._setup_cpu_load_fast = lambda self, model: False
 
 ROOT = Path(__file__).resolve().parent.parent
-LOG_DIR = ROOT / "experiments/Artemis"
+LOG_DIR = ROOT / "partA" / "experiments" / "tara"
 LOG = LOG_DIR / "experiment_log.csv"
 COUNTRY = "GBR"     # UK laptops -> CodeCarbon's UK annual-average grid intensity
 
