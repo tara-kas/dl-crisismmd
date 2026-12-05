@@ -14,7 +14,7 @@ from torch.utils.data import DataLoader
 from data import ROOT, CrisisDataset, load_split
 from features import load_features
 from train import forward_batch
-from models import ImageClassifier
+from models import BiLSTM, FusionModel, ImageClassifier, TextCNN
 
 EXPERIMENTS = ROOT / "partA" / "experiments" / "tara"
 LOG = EXPERIMENTS / "experiment_log.csv"
@@ -22,13 +22,17 @@ CLASS_NAMES = ["not_informative", "informative"]        # index = label id (see 
 
 
 def build_model(name, vocab_size, num_classes):
-    from models import BiLSTM, TextCNN
+    # must mirror how main.py builds each model, or the state dict won't load
     if name == "textcnn":
         return TextCNN(vocab_size, num_classes)
     if name == "bilstm":
         return BiLSTM(vocab_size, num_classes)
     if name == "image":
         return ImageClassifier()
+    if name == "fusion_textcnn":
+        return FusionModel(TextCNN(vocab_size, num_classes))
+    if name == "fusion_bilstm":
+        return FusionModel(BiLSTM(vocab_size, num_classes))
     raise ValueError(f"unknown model: {name}")
 
 
