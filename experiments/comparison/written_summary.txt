@@ -1,0 +1,174 @@
+PART A: BINARY CLASSIFICATION COMPARISON
+=================================================================
+
+Evaluation methodology
+-----------------------------------------------------------------
+All learned models were evaluated using their best
+validation macro-F1 checkpoints.
+Results are reported across seeds 0, 1 and 2.
+Standard deviations are sample standard deviations.
+The majority baseline is deterministic and has no
+seed-based standard deviation.
+Confusion matrices use the median validation run.
+
+MODEL RESULTS
+=================================================================
+
+MAJORITY
+-----------------------------------------------------------------
+Number of runs: 1
+Test examples: 1534
+Test macro-F1: 0.4017
+Test accuracy: 0.6714
+Informative precision: 0.6714
+Informative recall: 1.0000
+Informative F1: 0.8034
+Validation macro-F1: Unavailable
+Selected epoch: Unavailable
+Trainable parameters: 0
+Training time (seconds): 0.0000
+Training energy (kWh): Unavailable
+Training emissions (kgCO2e): Unavailable
+
+TEXTCNN
+-----------------------------------------------------------------
+Number of runs: 3
+Test examples: 1534
+Test macro-F1: 0.7787 +/- 0.0058
+Test accuracy: 0.8044 +/- 0.0065
+Informative precision: 0.8554 +/- 0.0059
+Informative recall: 0.8531 +/- 0.0154
+Informative F1: 0.8541 +/- 0.0061
+Validation macro-F1: 0.7810 +/- 0.0077
+Selected epoch: 7.3333 +/- 3.5119
+Trainable parameters: 984,710
+Training time (seconds): 186.9464 +/- 76.3326
+Training energy (kWh): 0.0007 +/- 0.0003
+Training emissions (kgCO2e): 0.0002 +/- 0.0001
+
+BILSTM
+-----------------------------------------------------------------
+Number of runs: 3
+Test examples: 1534
+Test macro-F1: 0.7882 +/- 0.0052
+Test accuracy: 0.8168 +/- 0.0058
+Informative precision: 0.8512 +/- 0.0091
+Informative recall: 0.8816 +/- 0.0195
+Informative F1: 0.8659 +/- 0.0059
+Validation macro-F1: 0.7812 +/- 0.0110
+Selected epoch: 10.6667 +/- 3.2146
+Trainable parameters: 1,621,762
+Training time (seconds): 45.9278 +/- 11.0969
+Training energy (kWh): 0.0001 +/- 0.0000
+Training emissions (kgCO2e): 0.0000 +/- 0.0000
+
+IMAGE
+-----------------------------------------------------------------
+Number of runs: 3
+Test examples: 1534
+Test macro-F1: 0.7970 +/- 0.0079
+Test accuracy: 0.8240 +/- 0.0039
+Informative precision: 0.8581 +/- 0.0130
+Informative recall: 0.8845 +/- 0.0121
+Informative F1: 0.8709 +/- 0.0011
+Validation macro-F1: 0.7853 +/- 0.0035
+Selected epoch: 3.6667 +/- 1.5275
+Trainable parameters: 1,026
+Training time (seconds): 0.7550 +/- 0.1859
+Training energy (kWh): 0.0000 +/- 0.0000
+Training emissions (kgCO2e): 0.0000 +/- 0.0000
+
+FUSION_TEXTCNN
+-----------------------------------------------------------------
+Number of runs: 3
+Test examples: 1534
+Test macro-F1: 0.8497 +/- 0.0044
+Test accuracy: 0.8661 +/- 0.0063
+Informative precision: 0.9085 +/- 0.0165
+Informative recall: 0.8909 +/- 0.0285
+Informative F1: 0.8993 +/- 0.0071
+Validation macro-F1: 0.8482 +/- 0.0041
+Selected epoch: 3.6667 +/- 0.5774
+Trainable parameters: 1,088,430
+Training time (seconds): 117.5679 +/- 15.3784
+Training energy (kWh): 0.0005 +/- 0.0000
+Training emissions (kgCO2e): 0.0001 +/- 0.0000
+
+FUSION_BILSTM
+-----------------------------------------------------------------
+Number of runs: 3
+Test examples: 1534
+Test macro-F1: 0.8523 +/- 0.0077
+Test accuracy: 0.8690 +/- 0.0069
+Informative precision: 0.9069 +/- 0.0085
+Informative recall: 0.8971 +/- 0.0108
+Informative F1: 0.9019 +/- 0.0053
+Validation macro-F1: 0.8475 +/- 0.0113
+Selected epoch: 5.3333 +/- 3.0551
+Trainable parameters: 1,878,958
+Training time (seconds): 29.0821 +/- 11.0105
+Training energy (kWh): 0.0001 +/- 0.0000
+Training emissions (kgCO2e): 0.0000 +/- 0.0000
+
+COMPARATIVE ANALYSIS
+=================================================================
+
+Highest mean test macro-F1: fusion_bilstm (0.8523).
+Highest mean test accuracy: fusion_bilstm (0.8690).
+Best single-modality model: image.
+Best fusion model: fusion_bilstm.
+
+Macro-F1 differences (percentage points):
+TextCNN fusion vs TextCNN: +7.10 pp
+BiLSTM fusion vs BiLSTM: +6.41 pp
+BiLSTM fusion vs TextCNN fusion: +0.26 pp
+Best fusion vs best single modality: +5.53 pp
+Best learned model vs majority baseline: +45.06 pp
+
+MEDIAN VALIDATION RUNS
+=================================================================
+
+textcnn: seed 0
+Run: partA/experiments/tara/A-textcnn-s0-20261205-161912
+Validation macro-F1: 0.7852
+Confusion matrix (rows=true, columns=predicted):
+[[347, 157],
+ [133, 897]]
+
+bilstm: seed 1
+Run: experiments/Artemis/A-bilstm-s1-20261205-162001
+Validation macro-F1: 0.7830
+Confusion matrix (rows=true, columns=predicted):
+[[361, 143],
+ [145, 885]]
+
+image: seed 1
+Run: partA/experiments/tara/A-image-s1-20261205-163450
+Validation macro-F1: 0.7851
+Confusion matrix (rows=true, columns=predicted):
+[[333, 171],
+ [105, 925]]
+
+fusion_textcnn: seed 1
+Run: partA/experiments/tara/A-fusion_textcnn-s1-20261205-164013
+Validation macro-F1: 0.8490
+Confusion matrix (rows=true, columns=predicted):
+[[393, 111],
+ [92, 938]]
+
+fusion_bilstm: seed 1
+Run: experiments/Artemis/A-fusion_bilstm-s1-20261205-163923
+Validation macro-F1: 0.8467
+Confusion matrix (rows=true, columns=predicted):
+[[398, 106],
+ [96, 934]]
+
+LIMITATIONS
+=================================================================
+Differences are descriptive, not evidence of
+statistical significance.
+Test results are for reporting, not model selection.
+Energy comparisons depend on hardware and tracking
+methods used during training.
+Qualitative error analysis must be performed
+using the saved per-example predictions.
