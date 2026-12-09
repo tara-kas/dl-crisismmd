@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "host": "single RTX 5080, Ryzen 9 9950X, 32 GB workstation, United Kingdom",
+  "carbon_g_per_kwh": 130.96,
+  "carbon_source": "UK DESNZ 2026 conversion factors, purchased electricity, location-based annual mean (2025 grid); https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026",
+  "power_basis": "GPU board readings integrated every 0.25 s. Engineering sensitivity for system-wide CPU utilisation, DRAM, board and fans, PSU efficiency. Dedicated workstation PUE 1.0. CPU reference 170 W default TDP: https://www.amd.com/en/partner/articles/ryzen-9000-series-processors.html",
+  "central": {"cpu_idle_w":20,"cpu_dynamic_w":150,"ram_w":6,"other_w":18,"gpu_multiplier":1,"psu_efficiency":0.90,"pue":1},
+  "low": {"cpu_idle_w":8,"cpu_dynamic_w":100,"ram_w":3,"other_w":8,"gpu_multiplier":0.9,"psu_efficiency":0.95,"pue":1},
+  "high": {"cpu_idle_w":35,"cpu_dynamic_w":185,"ram_w":12,"other_w":30,"gpu_multiplier":1.1,"psu_efficiency":0.85,"pue":1}
+}

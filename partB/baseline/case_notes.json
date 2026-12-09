@@ -1,0 +1,59 @@
+[
+  {
+    "image_id": "905221184819781632_1",
+    "title": "A rescued family and its ten-day-old baby",
+    "text_cue": "The post describes a ten-day-old baby whose family was rescued after Hurricane Harvey.",
+    "image_cue": "A small baby lies on a bright orange support on a boat.",
+    "reading": "The caption describes a rescue and the photograph centres on the person affected. Ordinary fusion misses the personal impact. Weighting recovers the affected-person label on this example.",
+    "credit": "The source post credits Noelle Mills for the photograph.",
+    "reviewed_seed": 1,
+    "reviewed_predictions": {
+      "text": "not_humanitarian",
+      "image": "rescue_volunteering_or_donation_effort",
+      "fusion": "not_humanitarian",
+      "weighted": "affected_individuals"
+    }
+  },
+  {
+    "image_id": "930143820443873280_0",
+    "title": "Reporting an online reaction to an earthquake",
+    "text_cue": "The caption says Twitter reacted to the Iran–Iraq earthquake.",
+    "image_cue": "The attachment is a screenshot of a first-person message about escaping a shaking building.",
+    "reading": "The original annotation treats the post as outside the humanitarian categories. The embedded personal account gives a plausible competing interpretation. Weighting creates a new affected-person false alarm here, even though it reduces the total number of such alarms.",
+    "reviewed_seed": 1,
+    "reviewed_predictions": {
+      "text": "affected_individuals",
+      "image": "not_humanitarian",
+      "fusion": "not_humanitarian",
+      "weighted": "affected_individuals"
+    }
+  },
+  {
+    "image_id": "904568770982764545_0",
+    "title": "Flood victims mistaken for a rescue operation",
+    "text_cue": "The caption describes Harvey flood victims facing displaced alligators.",
+    "image_cue": "People wade in deep street water, with several people gathered around a blue object.",
+    "reading": "Both fusion models predict rescue or donation. The scene is compatible with people helping one another, but the caption identifies the people experiencing the flood. The weighting change does not recover this case.",
+    "reviewed_seed": 1,
+    "reviewed_predictions": {
+      "text": "rescue_volunteering_or_donation_effort",
+      "image": "rescue_volunteering_or_donation_effort",
+      "fusion": "rescue_volunteering_or_donation_effort",
+      "weighted": "rescue_volunteering_or_donation_effort"
+    }
+  },
+  {
+    "image_id": "910524408778731521_0",
+    "title": "A donation appeal lost in fusion",
+    "text_cue": "The post explicitly asks for donations for Mexico earthquake relief.",
+    "image_cue": "The attachment is a text-heavy appeal on a white background with instructions for helping.",
+    "reading": "Text alone gets the aid label right. The image model and both fusion models return the non-humanitarian label. The pipeline has no OCR branch that would explicitly read the appeal inside the picture.",
+    "reviewed_seed": 1,
+    "reviewed_predictions": {
+      "text": "rescue_volunteering_or_donation_effort",
+      "image": "not_humanitarian",
+      "fusion": "not_humanitarian",
+      "weighted": "not_humanitarian"
+    }
+  }
+]
