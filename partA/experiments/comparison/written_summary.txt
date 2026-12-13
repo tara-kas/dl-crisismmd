@@ -136,7 +136,7 @@ Confusion matrix (rows=true, columns=predicted):
  [133, 897]]
 
 bilstm: seed 1
-Run: experiments/Artemis/A-bilstm-s1-20261205-162001
+Run: partA/experiments/Artemis/A-bilstm-s1-20261205-162001
 Validation macro-F1: 0.7830
 Confusion matrix (rows=true, columns=predicted):
 [[361, 143],
@@ -157,7 +157,7 @@ Confusion matrix (rows=true, columns=predicted):
  [92, 938]]
 
 fusion_bilstm: seed 1
-Run: experiments/Artemis/A-fusion_bilstm-s1-20261205-163923
+Run: partA/experiments/Artemis/A-fusion_bilstm-s1-20261205-163923
 Validation macro-F1: 0.8467
 Confusion matrix (rows=true, columns=predicted):
 [[398, 106],

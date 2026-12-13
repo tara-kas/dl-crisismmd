@@ -22,11 +22,11 @@ from evaluate import (
 # ============================================================
 
 EXPERIMENT_DIRS = [
-    ROOT / "experiments" / "Artemis",
+    ROOT / "partA" / "experiments" / "Artemis",
     ROOT / "partA" / "experiments" / "tara"
 ]
 
-OUTPUT_DIR = ROOT / "experiments" / "comparison"
+OUTPUT_DIR = ROOT / "partA" / "experiments" / "comparison"
 
 MODELS = [
     "textcnn",
