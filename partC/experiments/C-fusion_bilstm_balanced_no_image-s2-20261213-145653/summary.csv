@@ -1,0 +1,2 @@
+model,seed,epochs_completed,best_epoch,val_macro_f1,trainable_parameters,training_time_s,lr,l1_lambda,l2_lambda,batch_size,max_epochs,patience,device
+fusion_bilstm_balanced_no_image,2,8,5,0.5471586386240888,1922862,29.62280195899075,0.001,1e-06,0.001,64,20,3,cpu

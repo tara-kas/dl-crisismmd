@@ -1,0 +1,17 @@
+{
+  "model": "fusion_textcnn_balanced_no_text",
+  "seed": 1,
+  "balanced": true,
+  "ablation": "no_text",
+  "device": "cpu",
+  "epochs": 20,
+  "run_type": "final",
+  "lr": 0.001,
+  "l1": 1e-06,
+  "l2": 0.001,
+  "split_manifest": {
+    "train": "cc29a112d1614ba0888ee5c9f7bf510a461bc45abdc6bbe2ac90d04629f10f73",
+    "dev": "bccf8c85b98b2f4fe3a3391a09d23d8a14ae0a76ea694acdf7e409918e06813f",
+    "test": "bb3070d8bed86cdb823f2d16f0655c240845d1285367aa4ed939e72c547340e2"
+  }
+}

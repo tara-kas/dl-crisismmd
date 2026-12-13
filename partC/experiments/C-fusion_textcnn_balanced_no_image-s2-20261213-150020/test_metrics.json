@@ -1,0 +1,32 @@
+{
+  "n_examples": 1114,
+  "test_macro_f1": 0.6181267604986606,
+  "test_accuracy": 0.6651705565529623,
+  "per_class": {
+    "not_informative": {
+      "precision": 0.42475728155339804,
+      "recall": 0.5627009646302251,
+      "f1": 0.48409405255878285,
+      "support": 311
+    },
+    "informative": {
+      "precision": 0.8062678062678063,
+      "recall": 0.7048567870485679,
+      "f1": 0.7521594684385382,
+      "support": 803
+    }
+  },
+  "confusion_matrix": [
+    [
+      175,
+      136
+    ],
+    [
+      237,
+      566
+    ]
+  ],
+  "model": "fusion_textcnn_balanced_no_image",
+  "seed": 2,
+  "val_macro_f1": 0.5444916518717935
+}
