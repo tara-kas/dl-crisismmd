@@ -22,8 +22,23 @@ def evaluate_all(device):
     for model in MODELS:
         for seed in (0,1,2):
             rows = log[(log.model == model) & (log.seed == seed)]
-            if len(rows) != 1:
-                raise RuntimeError(f'Expected exactly one completed final run: {model}, seed {seed}; found {len(rows)}')
+
+            if len(rows) == 0:
+                raise RuntimeError(
+                    f'No completed final run: {model}, seed {seed}'
+                )
+
+            if len(rows) > 1:
+                rows = rows.sort_values('exp_id', ascending=False)
+
+                print(f'Multiple runs found for {model}, seed {seed}')
+                print(f'Selected: {rows.iloc[0]["exp_id"]}')
+
+                for exp_id in rows.iloc[1:]['exp_id']:
+                    print(f'Ignored:  {exp_id}')
+
+                rows = rows.iloc[:1]
+                   
             row = rows.iloc[0].to_dict()
             path = OUT / row['exp_id']
             config = json.loads((path / 'config.json').read_text())
