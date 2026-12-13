@@ -30,6 +30,11 @@ def main():
     ap.add_argument('--device', choices=['cpu','cuda','mps'], default='cpu')
     ap.add_argument('--run-type', choices=['debug','exploratory','final'], default='debug')
     ap.add_argument('--no-track', action='store_true')
+    ap.add_argument('--lr', type=float, default=1e-3)
+    ap.add_argument('--l1', type=float, default=1e-6)
+    ap.add_argument('--l2', type=float, default=1e-3)
+
+    a = ap.parse_args()
     a = ap.parse_args()
     if a.run_type == 'final' and (a.seed not in (0,1,2) or a.epochs != 20 or a.no_track):
         ap.error('Final runs require seeds 0/1/2, 20-epoch cap and tracking')
@@ -56,7 +61,11 @@ def main():
             'split_manifest': json.loads((SPLIT_DIR / 'manifest.json').read_text())}, indent=2))
         run['n_examples'] = len(train_loader.dataset)
         summary = fit(model, train_loader, dev_loader, vocab, torch.device(a.device),
-                      modality, out, a.model, a.seed, epochs=a.epochs)
+              modality, out, a.model, a.seed, 
+              epochs=a.epochs,
+              lr=a.lr,
+              l1_lambda=a.l1,
+              l2_lambda=a.l2)
         run.update({k: summary[k] for k in ('epochs_completed','best_epoch','val_macro_f1')})
         print(summary)
 
