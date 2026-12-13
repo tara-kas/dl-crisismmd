@@ -1,0 +1,15 @@
+split,event_c2,label,n
+dev,california,informative,922
+dev,california,not_informative,273
+test,mexico,informative,803
+test,mexico,not_informative,311
+train,harvey,informative,2256
+train,harvey,not_informative,901
+train,iraq_iran,informative,398
+train,iraq_iran,not_informative,102
+train,irma,informative,2015
+train,irma,not_informative,767
+train,maria,informative,1809
+train,maria,not_informative,1292
+train,sri_lanka,informative,228
+train,sri_lanka,not_informative,631

@@ -1,0 +1,118 @@
+{
+  "counts": [
+    {
+      "split": "train",
+      "expected_raw": 10399,
+      "raw": 10399,
+      "retained": 10399,
+      "excluded": 0
+    },
+    {
+      "split": "dev",
+      "expected_raw": 1195,
+      "raw": 1195,
+      "retained": 1195,
+      "excluded": 0
+    },
+    {
+      "split": "test",
+      "expected_raw": 1114,
+      "raw": 1114,
+      "retained": 1114,
+      "excluded": 0
+    }
+  ],
+  "raw_overlap": [
+    {
+      "split_a": "train",
+      "split_b": "dev",
+      "id_type": "tweet_id",
+      "n_shared": 0,
+      "shared_ids": []
+    },
+    {
+      "split_a": "train",
+      "split_b": "dev",
+      "id_type": "image_id",
+      "n_shared": 0,
+      "shared_ids": []
+    },
+    {
+      "split_a": "train",
+      "split_b": "test",
+      "id_type": "tweet_id",
+      "n_shared": 0,
+      "shared_ids": []
+    },
+    {
+      "split_a": "train",
+      "split_b": "test",
+      "id_type": "image_id",
+      "n_shared": 0,
+      "shared_ids": []
+    },
+    {
+      "split_a": "dev",
+      "split_b": "test",
+      "id_type": "tweet_id",
+      "n_shared": 0,
+      "shared_ids": []
+    },
+    {
+      "split_a": "dev",
+      "split_b": "test",
+      "id_type": "image_id",
+      "n_shared": 0,
+      "shared_ids": []
+    }
+  ],
+  "retained_overlap": [
+    {
+      "split_a": "train",
+      "split_b": "dev",
+      "id_type": "tweet_id",
+      "n_shared": 0,
+      "shared_ids": []
+    },
+    {
+      "split_a": "train",
+      "split_b": "dev",
+      "id_type": "image_id",
+      "n_shared": 0,
+      "shared_ids": []
+    },
+    {
+      "split_a": "train",
+      "split_b": "test",
+      "id_type": "tweet_id",
+      "n_shared": 0,
+      "shared_ids": []
+    },
+    {
+      "split_a": "train",
+      "split_b": "test",
+      "id_type": "image_id",
+      "n_shared": 0,
+      "shared_ids": []
+    },
+    {
+      "split_a": "dev",
+      "split_b": "test",
+      "id_type": "tweet_id",
+      "n_shared": 0,
+      "shared_ids": []
+    },
+    {
+      "split_a": "dev",
+      "split_b": "test",
+      "id_type": "image_id",
+      "n_shared": 0,
+      "shared_ids": []
+    }
+  ],
+  "duplicate_pairs": {
+    "train": 0,
+    "dev": 0,
+    "test": 0
+  }
+}
