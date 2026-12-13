@@ -5,20 +5,37 @@ from contextlib import nullcontext
 import torch
 from data_c2 import ROOT, SPLIT_DIR, make_loaders
 from features import load_features
-from models import BiLSTM, ImageClassifier, FusionModel
+from models import BiLSTM, TextCNN, ImageClassifier, FusionModel
 from train import fit, set_seed
 
-MODELS = ('bilstm', 'image', 'fusion_bilstm', 'fusion_bilstm_balanced')
+MODELS = (
+    'textcnn',
+    'bilstm',
+    'image',
+    'fusion_textcnn',
+    'fusion_textcnn_balanced',
+    'fusion_bilstm',
+    'fusion_bilstm_balanced'
+)
 OUT = ROOT / 'partC' / 'experiments'
 
 
 def build_model(name, vocab_size):
+    if name == 'textcnn':
+        return TextCNN(vocab_size, 2), 'text'
+
     if name == 'bilstm':
         return BiLSTM(vocab_size, 2), 'text'
+
     if name == 'image':
         return ImageClassifier(), 'image'
+
+    if name in ('fusion_textcnn', 'fusion_textcnn_balanced'):
+        return FusionModel(TextCNN(vocab_size, 2)), 'fusion'
+
     if name in ('fusion_bilstm', 'fusion_bilstm_balanced'):
         return FusionModel(BiLSTM(vocab_size, 2)), 'fusion'
+
     raise ValueError(name)
 
 
@@ -52,7 +69,7 @@ def main():
     with ctx as run:
         set_seed(a.seed)
         feats = load_features()
-        balanced = a.model == 'fusion_bilstm_balanced'
+        balanced = a.model.endswith('_balanced')
         train_loader, dev_loader, vocab = make_loaders(feats, a.seed, balanced)
         model, modality = build_model(a.model, len(vocab))
         out = OUT / run['exp_id']
