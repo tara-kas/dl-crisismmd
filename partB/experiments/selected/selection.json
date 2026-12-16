@@ -1,0 +1,21 @@
+{
+  "locked_utc": "2026-12-01T22:42:58.578172+00:00",
+  "run_id": "20261201T224258555409Z-validation-model-selection-e99a9e",
+  "validation_mean_macro_f1": {
+    "text": 0.6271281343136221,
+    "image": 0.5853008687063147,
+    "fusion": 0.7028774530306943,
+    "weighted": 0.7257271414878811
+  },
+  "median_validation_seeds": {
+    "text": 0,
+    "image": 0,
+    "fusion": 0,
+    "weighted": 2
+  },
+  "winner": "weighted",
+  "selected_seed": 2,
+  "paired_error_analysis_seed": 0,
+  "rule": "highest mean validation macro-F1; within each configuration median validation macro-F1 seed",
+  "checkpoint_sha256": "e31d64a17e053cbeda1032868560f689599a244d7d6a435c4f795fce5c597942"
+}

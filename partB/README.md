@@ -2,6 +2,15 @@
 
 Part B compares text only (B1), image only (B2), ordinary text–image fusion (B3) and class-weighted fusion (B4). The [baseline](baseline/src) learns word embeddings from random initialization. The [improved models](improved) initialize the same TextCNN from TF-IDF and truncated SVD on the training tweets. Both use the same frozen ResNet18 image features, split membership and five labels. B4 uses inverse-frequency weights in the training loss.
 
+## Recorded results
+
+The [B4 checkpoint](experiments/selected/B4-s2.pt) includes the vocabulary, label order and model configuration. [Validation scores](experiments/selected/selection.json) determined the winning configuration and its median seed (2). The selected weights are from epoch 4.
+
+- [Test results](experiments/comparison/test_summary.csv) cover three seeds per model. The [individual runs](experiments/comparison/test_by_seed.csv) link to the experiment log by `training_run_id`. Each [prediction file](experiments/predictions) contains the 955 test pairs and five class probabilities.
+- [Baseline vs. improved](experiments/comparison/original_vs_improved.csv) compares both versions on the same pairs. The [baseline records](experiments/baseline) and improved results share the same B2 image-only runs.
+- [Figures](figures) include the architecture, confusion matrices, paired examples, energy and learning curves. [Epoch records](experiments/comparison/learning_curves.csv) give training loss and validation macro F1.
+- The [experiment log](experiments/experiment_log.csv) contains 103 historical runs, 12 CodeCarbon replays and one warm-up. The [energy tables](experiments/energy) describe these same runs. Count each `run_id` once when calculating totals. Replay timestamps come from the project logger, while CodeCarbon measures replay duration and energy.
+
 ## Install
 
 From the repository root, use a separate Python 3.11 environment for Part B. The measured Linux setup used PyTorch 2.7.0, Torchvision 0.22.0 and CUDA 12.8.
@@ -88,12 +97,16 @@ python improved/verify_suite.py --base baseline --lexical "$run_dir/lexical_resu
 python improved/final_test.py --base baseline --suite "$run_dir/suite" --out "$run_dir/final_test" --device cuda
 ```
 
-Read `runs/improved/final_test/comparison.csv` for the three-seed means of both versions, `by_seed.csv` for individual runs and `runs/*/test_predictions.csv` for individual predictions. The validation-selected improved checkpoint in the reference experiment was B4, seed 2. To run inference after training, use the selected checkpoint with a raw photo or a cached image ID.
+Read `runs/improved/final_test/comparison.csv` for the three-seed means of both versions, `by_seed.csv` for individual runs and `runs/*/test_predictions.csv` for individual predictions.
+
+## Run the supplied model
+
+After preparing the image cache, run the supplied checkpoint without retraining. To use a newly trained checkpoint, set `--checkpoint` to `../runs/improved/final_test/selected/model.pt`.
 
 ```bash
 (
   cd baseline
-  python src/predict.py --device cpu --checkpoint ../runs/improved/final_test/selected/model.pt \
+  python src/predict.py --device cpu --checkpoint ../experiments/selected/B4-s2.pt \
     --image-id 905221184819781632_1 --text "A family with a newborn was rescued after the flood."
 )
 ```

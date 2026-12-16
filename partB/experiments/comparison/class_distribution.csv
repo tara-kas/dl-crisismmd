@@ -1,0 +1,16 @@
+split,label,display,pairs,fraction,total_pairs,inverse_frequency_weight
+train,affected_individuals,Affected people,71,0.01158994449885733,6126,17.256338028169015
+train,infrastructure_and_utility_damage,Infrastructure,612,0.09990205680705191,6126,2.0019607843137255
+train,rescue_volunteering_or_donation_effort,Rescue or aid,912,0.14887365328109697,6126,1.3434210526315788
+train,other_relevant_information,Other relevant,1279,0.20878223963434542,6126,0.9579358874120406
+train,not_humanitarian,Non-humanitarian,3252,0.5308521057786484,6126,0.3767527675276753
+dev,affected_individuals,Affected people,9,0.009018036072144289,998,
+dev,infrastructure_and_utility_damage,Infrastructure,80,0.08016032064128256,998,
+dev,rescue_volunteering_or_donation_effort,Rescue or aid,149,0.1492985971943888,998,
+dev,other_relevant_information,Other relevant,239,0.23947895791583165,998,
+dev,not_humanitarian,Non-humanitarian,521,0.5220440881763527,998,
+test,affected_individuals,Affected people,9,0.009424083769633508,955,
+test,infrastructure_and_utility_damage,Infrastructure,81,0.08481675392670157,955,
+test,rescue_volunteering_or_donation_effort,Rescue or aid,126,0.1319371727748691,955,
+test,other_relevant_information,Other relevant,235,0.24607329842931938,955,
+test,not_humanitarian,Non-humanitarian,504,0.5277486910994764,955,
