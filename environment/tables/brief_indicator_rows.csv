@@ -1,0 +1,64 @@
+exp_id,part,model,purpose,run_type,is_training,energy_kwh,emissions_kg
+A-eval-A-bilstm-s0-20261205-160445-20261205-162924,A,bilstm,score trained model on the test split,failed,0,2.2155222217811063e-10,4.816766862374303e-11
+A-eval-A-bilstm-s0-20261205-162054-20261205-163028,A,bilstm,score trained model on the test split,failed,0,2.2618084686756546e-10,4.9173977917477404e-11
+A-eval-A-fusion_bilstm-s2-20261205-163957-20261205-164144,A,fusion_bilstm,score trained model on the test split,failed,0,2.3567195360859235e-10,5.123743943404406e-11
+A-eval-A-fusion_bilstm-s2-20261205-163957-20261205-164210,A,fusion_bilstm,score trained model on the test split,failed,0,2.335988837229605e-10,5.078673331020884e-11
+20261201T160033528305Z-clean-directory-cli-check-6051be,B,weighted,clean-directory-cli-check,failed,0,7.294995074454648e-05,9.553525549505807e-06
+20261201T223403485636Z-weights-original-s0-9289b7,B,weighted,weights-original-s0,exploratory,1,0.00012367117941575092,1.619597765628674e-05
+20261201T223406453798Z-weights-original-s1-d6321c,B,weighted,weights-original-s1,exploratory,1,0.00011810307861016789,1.5466779174787588e-05
+20261201T223408328361Z-weights-original-s2-db3f7e,B,weighted,weights-original-s2,exploratory,1,0.00011604866463937176,1.5197733121172128e-05
+20261201T223410195798Z-weights-square_root-s0-784b3d,B,weighted,weights-square_root-s0,exploratory,1,0.00012062573922858349,1.5797146809375293e-05
+20261201T223412120473Z-weights-square_root-s1-c2a489,B,weighted,weights-square_root-s1,exploratory,1,9.242472242876252e-05,1.2103941649270739e-05
+20261201T223413597862Z-weights-square_root-s2-8a4269,B,weighted,weights-square_root-s2,exploratory,1,9.615196491134366e-05,1.2592061324789567e-05
+20261201T223415125119Z-weights-three_quarters-s0-e08137,B,weighted,weights-three_quarters-s0,exploratory,1,0.00014440988876098854,1.8911919032139062e-05
+20261201T223417379322Z-weights-three_quarters-s1-2f546f,B,weighted,weights-three_quarters-s1,exploratory,1,9.313762580255325e-05,1.2197303475102373e-05
+20261201T223418877708Z-weights-three_quarters-s2-f3e76b,B,weighted,weights-three_quarters-s2,exploratory,1,9.403288155245988e-05,1.2314546168110146e-05
+20261201T223420404154Z-weights-keep_affected-s0-a46de0,B,weighted,weights-keep_affected-s0,exploratory,1,0.00014259388530801415,1.8674095219937534e-05
+20261201T223422675291Z-weights-keep_affected-s1-588e04,B,weighted,weights-keep_affected-s1,exploratory,1,9.533181053036593e-05,1.2484653907056723e-05
+20261201T223424180672Z-weights-keep_affected-s2-f4cbf1,B,weighted,weights-keep_affected-s2,exploratory,1,0.0001846572364680963,2.4182711687861892e-05
+20261201T223427039689Z-weights-temper_infrastructure-s0-9c1f73,B,weighted,weights-temper_infrastructure-s0,exploratory,1,9.45713978773334e-05,1.2385070266015582e-05
+20261201T223428541327Z-weights-temper_infrastructure-s1-9433d7,B,weighted,weights-temper_infrastructure-s1,exploratory,1,9.175566249631684e-05,1.2016321560517656e-05
+20261201T223429994080Z-weights-temper_infrastructure-s2-908b87,B,weighted,weights-temper_infrastructure-s2,exploratory,1,0.0001814286971786125,2.3759902182511095e-05
+20261201T223610726468Z-weights-sample_sqrt-s0-f4b630,B,weighted,weights-sample_sqrt-s0,exploratory,1,0.00010199151497194014,1.335680880072528e-05
+20261201T223613192002Z-weights-sample_sqrt-s1-6345cc,B,weighted,weights-sample_sqrt-s1,exploratory,1,0.00011813598153507993,1.5471088141834067e-05
+20261201T223615031206Z-weights-sample_sqrt-s2-69a525,B,weighted,weights-sample_sqrt-s2,exploratory,1,0.0002206093974237551,2.889100668661497e-05
+20261201T223618438306Z-weights-sample_balanced-s0-0637fe,B,weighted,weights-sample_balanced-s0,exploratory,1,0.000130846099021976,1.713560512791798e-05
+20261201T223620484413Z-weights-sample_balanced-s1-eee75c,B,weighted,weights-sample_balanced-s1,exploratory,1,6.840155010750782e-05,8.957867002079223e-06
+20261201T223621582071Z-weights-sample_balanced-s2-2e2c7b,B,weighted,weights-sample_balanced-s2,exploratory,1,9.204538906617483e-05,1.2054264152106257e-05
+20261201T223736405799Z-weights-standardized_image-s0-2b2834,B,weighted,weights-standardized_image-s0,exploratory,1,9.77191221560444e-05,1.2797296237555575e-05
+20261201T223738868993Z-weights-standardized_image-s1-c27a6b,B,weighted,weights-standardized_image-s1,exploratory,1,0.00013085864062589443,1.7137247576367134e-05
+20261201T223740892132Z-weights-standardized_image-s2-5a41ef,B,weighted,weights-standardized_image-s2,exploratory,1,8.444909543351675e-05,1.1059453537973354e-05
+20261201T223742201626Z-weights-ema-s0-cbfba9,B,weighted,weights-ema-s0,exploratory,1,0.0001616576157356541,2.1170681356741263e-05
+20261201T223744649194Z-weights-ema-s1-bff278,B,weighted,weights-ema-s1,exploratory,1,0.00014552164631731617,1.9057514801715726e-05
+20261201T223746876676Z-weights-ema-s2-0b5a2f,B,weighted,weights-ema-s2,exploratory,1,0.00011911856030503526,1.5599766657547418e-05
+20261201T223748723899Z-weights-standardized_image_ema-s0-e8372f,B,weighted,weights-standardized_image_ema-s0,exploratory,1,0.00014594991791173103,1.9113601249720297e-05
+20261201T223750946420Z-weights-standardized_image_ema-s1-127b16,B,weighted,weights-standardized_image_ema-s1,exploratory,1,0.00011911737542369672,1.5599611485487324e-05
+20261201T223752793706Z-weights-standardized_image_ema-s2-19810b,B,weighted,weights-standardized_image_ema-s2,exploratory,1,8.271047955122596e-05,1.0831764402028552e-05
+C-bilstm-s2-20261213-135833,C,bilstm,C2 source-event training,failed,1,7.841485349105644e-06,1.704817329749058e-06
+C-eval-c2-20261213-143739,C,all-C2,Final Mexico evaluation,failed,0,2.3056752979755403e-10,5.012768665328622e-11
+code_tests_3bb9cf2f59,B,software_verification,Software verification,failed,0,8.172486699333333e-05,1.0702688581446934e-05
+text_s0_90fe9e47ae5e,B,text,Independent local model fit superseded by group release,exploratory,1,0.0004166727988541666,5.456746973794166e-05
+text_s1_096b48c820b2,B,text,Independent local model fit superseded by group release,exploratory,1,0.0006708837001325001,8.785892936935221e-05
+text_s2_d2c6bdfeff23,B,text,Independent local model fit superseded by group release,exploratory,1,0.0007817500071733334,0.00010237798093941975
+image_s0_d5d53ce8cd7d,B,image,Independent local model fit superseded by group release,exploratory,1,1.3360741534166762e-05,1.7497227113144793e-06
+image_s1_7e20a6398fd4,B,image,Independent local model fit superseded by group release,exploratory,1,1.4233741264166669e-05,1.864050755955267e-06
+image_s2_6f98d2e5efb9,B,image,Independent local model fit superseded by group release,exploratory,1,8.263097395833286e-06,1.0821352349583273e-06
+fusion_s0_85409b47f4eb,B,fusion,Independent local model fit superseded by group release,exploratory,1,0.0002817405540341665,3.6896742956314445e-05
+fusion_s1_8bb746ecd6f8,B,fusion,Independent local model fit superseded by group release,exploratory,1,0.0006909794566004167,9.049066963639059e-05
+fusion_s2_d2c4b6262f74,B,fusion,Independent local model fit superseded by group release,exploratory,1,0.0005296252889441666,6.935972784012806e-05
+fusion_weighted_s0_4830dc49d637,B,fusion_weighted,Independent local model fit superseded by group release,exploratory,1,0.0006274465318466666,8.217039781063946e-05
+fusion_weighted_s1_fac29857e52d,B,fusion_weighted,Independent local model fit superseded by group release,exploratory,1,0.00045975153810124997,6.02090614297397e-05
+fusion_weighted_s2_2df49e09d0d7,B,fusion_weighted,Independent local model fit superseded by group release,exploratory,1,0.0006935659555349995,9.082939753686353e-05
+text_cnn_s0_8910cc469361,A,text_cnn,Independent local model fit superseded by group release,exploratory,1,0.0006320656597775001,8.277531880446142e-05
+text_cnn_s1_2c1551b279f9,A,text_cnn,Independent local model fit superseded by group release,exploratory,1,0.0008098482183191666,0.00010605772267107807
+text_cnn_s2_83adf8082a41,A,text_cnn,Independent local model fit superseded by group release,exploratory,1,0.0006633926248958334,8.687789815635836e-05
+image_s0_9d4dc9e6e58e,A,image,Independent local model fit superseded by group release,exploratory,1,1.0468181666666657e-05,1.3709130710666655e-06
+image_s1_11d2d6bd93d3,A,image,Independent local model fit superseded by group release,exploratory,1,2.5917710520833524e-05,3.394183369808359e-06
+image_s2_7e02907aea2d,A,image,Independent local model fit superseded by group release,exploratory,1,9.651775104166826e-06,1.2639964676416877e-06
+fusion_cnn_s0_cee68ee266ec,A,fusion_cnn,Independent local model fit superseded by group release,exploratory,1,0.0004632768986458333,6.067074264665833e-05
+fusion_cnn_s1_0763842722c0,A,fusion_cnn,Independent local model fit superseded by group release,exploratory,1,0.0005457748335795838,7.14746722055823e-05
+fusion_cnn_s2_3b443fec0fd1,A,fusion_cnn,Independent local model fit superseded by group release,exploratory,1,0.0005378929631770831,7.044246245767082e-05
+fusion_bilstm_s0_f72b17ee4277,A,fusion_bilstm,Independent local model fit superseded by group release,exploratory,1,0.00021019485133041667,2.752711773023137e-05
+fusion_bilstm_s1_e9652569a125,A,fusion_bilstm,Independent local model fit superseded by group release,exploratory,1,0.00019614509768458286,2.5687161992772972e-05
+fusion_bilstm_s2_8f4f86c8a843,A,fusion_bilstm,Independent local model fit superseded by group release,exploratory,1,0.00022536622953125,2.9513961419412503e-05
+ab_report_faddfabce2b4,A,combined_report_generation,Combined report generation,failed,0,1.5900906249999977e-07,2.0823826824999972e-08

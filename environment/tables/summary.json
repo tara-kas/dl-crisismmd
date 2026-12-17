@@ -1,0 +1,387 @@
+{
+  "total": {
+    "runs": 358,
+    "runtime_s": 4855.390422887025,
+    "epochs": 1207.0,
+    "energy_kwh": 0.03125328157645205,
+    "emissions_kg": 0.00503245883762361,
+    "share_pct": 100.0
+  },
+  "by_stage": [
+    {
+      "stage": "Development",
+      "runs": 129,
+      "runtime_s": 2220.8840273341734,
+      "epochs": 653.0,
+      "energy_kwh": 0.020570968849763206,
+      "emissions_kg": 0.002960871172292656,
+      "share_pct": 65.8201885118602
+    },
+    {
+      "stage": "Final training",
+      "runs": 39,
+      "runtime_s": 1241.3552668510779,
+      "epochs": 337.0,
+      "energy_kwh": 0.006004193462325889,
+      "emissions_kg": 0.0011321750208458776,
+      "share_pct": 19.211401681575033
+    },
+    {
+      "stage": "Evaluation",
+      "runs": 127,
+      "runtime_s": 52.05683567299996,
+      "epochs": 0.0,
+      "energy_kwh": 0.0006529196256805297,
+      "emissions_kg": 0.00010707886883948818,
+      "share_pct": 2.089123422394388
+    },
+    {
+      "stage": "Part C extension",
+      "runs": 42,
+      "runtime_s": 1285.0689161287737,
+      "epochs": 217.0,
+      "energy_kwh": 0.0034124814002269997,
+      "emissions_kg": 0.000741907581223352,
+      "share_pct": 10.918793893304798
+    },
+    {
+      "stage": "Artefact production",
+      "runs": 21,
+      "runtime_s": 56.02537690000039,
+      "epochs": 0.0,
+      "energy_kwh": 0.0006127182384554221,
+      "emissions_kg": 9.042619442223626e-05,
+      "share_pct": 1.960492490865593
+    }
+  ],
+  "by_family": [
+    {
+      "family": "Baseline",
+      "runs": 2,
+      "runtime_s": 0.11444937499999064,
+      "epochs": 0.0,
+      "energy_kwh": 1.096806510416577e-06,
+      "emissions_kg": 1.4363778060415493e-07,
+      "share_pct": 0.0035094123083797123
+    },
+    {
+      "family": "Fusion",
+      "runs": 94,
+      "runtime_s": 1796.0727959029307,
+      "epochs": 341.0,
+      "energy_kwh": 0.008827039912055435,
+      "emissions_kg": 0.0015076784175163261,
+      "share_pct": 28.243561849537794
+    },
+    {
+      "family": "Image",
+      "runs": 52,
+      "runtime_s": 39.3209531879474,
+      "epochs": 140.0,
+      "energy_kwh": 0.0002655396463576399,
+      "emissions_kg": 3.782311165992399e-05,
+      "share_pct": 0.8496376475157481
+    },
+    {
+      "family": "Shared",
+      "runs": 56,
+      "runtime_s": 756.53740411095,
+      "epochs": 0.0,
+      "energy_kwh": 0.005158782607516711,
+      "emissions_kg": 0.0008158078515026218,
+      "share_pct": 16.50637100266496
+    },
+    {
+      "family": "Text",
+      "runs": 73,
+      "runtime_s": 1983.6876003901841,
+      "epochs": 327.0,
+      "energy_kwh": 0.010304291871997719,
+      "emissions_kg": 0.0017916973013416394,
+      "share_pct": 32.97027176743431
+    },
+    {
+      "family": "Weighted fusion",
+      "runs": 81,
+      "runtime_s": 279.657219920013,
+      "epochs": 399.0,
+      "energy_kwh": 0.006696530732014125,
+      "emissions_kg": 0.0008793085178224947,
+      "share_pct": 21.4266483205388
+    }
+  ],
+  "by_run_type": [
+    {
+      "run_type": "debug",
+      "runs": 110,
+      "runtime_s": 108.2579873230217,
+      "epochs": 56.0,
+      "energy_kwh": 0.0008845331652975954,
+      "emissions_kg": 0.0001447612728843163,
+      "share_pct": 2.8302089274492435
+    },
+    {
+      "run_type": "exploratory",
+      "runs": 105,
+      "runtime_s": 1360.1769658300095,
+      "epochs": 476.0,
+      "energy_kwh": 0.016439948527433978,
+      "emissions_kg": 0.002162515466527067,
+      "share_pct": 52.60231149557347
+    },
+    {
+      "run_type": "failed",
+      "runs": 9,
+      "runtime_s": 15.9922405379842,
+      "epochs": 0.0,
+      "energy_kwh": 0.00016267645972092162,
+      "emissions_kg": 2.1982104781032738e-05,
+      "share_pct": 0.5205100121181868
+    },
+    {
+      "run_type": "final",
+      "runs": 134,
+      "runtime_s": 3370.9632291960097,
+      "epochs": 675.0,
+      "energy_kwh": 0.013766123423999549,
+      "emissions_kg": 0.0027031999934311944,
+      "share_pct": 44.0469695648591
+    }
+  ],
+  "by_cohort": [
+    {
+      "cohort": "Local A/B",
+      "runs": 162,
+      "runtime_s": 1356.174756377,
+      "epochs": 244.0,
+      "energy_kwh": 0.01307085083982875,
+      "emissions_kg": 0.0017391375190923984,
+      "share_pct": 41.82233090581135
+    },
+    {
+      "cohort": "Team A",
+      "runs": 38,
+      "runtime_s": 2069.6143937892366,
+      "epochs": 168.0,
+      "energy_kwh": 0.007138706445499142,
+      "emissions_kg": 0.0015520261683159683,
+      "share_pct": 22.841462033471196
+    },
+    {
+      "cohort": "Team B",
+      "runs": 116,
+      "runtime_s": 144.53235659201476,
+      "epochs": 578.0,
+      "energy_kwh": 0.007631242890897155,
+      "emissions_kg": 0.0009993875689918916,
+      "share_pct": 24.417413167412654
+    },
+    {
+      "cohort": "Team C",
+      "runs": 42,
+      "runtime_s": 1285.0689161287737,
+      "epochs": 217.0,
+      "energy_kwh": 0.0034124814002269997,
+      "emissions_kg": 0.000741907581223352,
+      "share_pct": 10.918793893304798
+    }
+  ],
+  "by_status": [
+    {
+      "status": "completed",
+      "runs": 208,
+      "runtime_s": 829.913512687984,
+      "epochs": 56.0,
+      "energy_kwh": 0.005895586456209559,
+      "emissions_kg": 0.0009385221026883901,
+      "share_pct": 18.86389575375541
+    },
+    {
+      "status": "early-stopped",
+      "runs": 141,
+      "runtime_s": 4009.484669661057,
+      "epochs": 1151.0,
+      "energy_kwh": 0.025195018660521564,
+      "emissions_kg": 0.0040719546301541875,
+      "share_pct": 80.61559423412639
+    },
+    {
+      "status": "failed",
+      "runs": 8,
+      "runtime_s": 12.310321787990999,
+      "epochs": 0.0,
+      "energy_kwh": 0.000154834974371816,
+      "emissions_kg": 2.027728745128368e-05,
+      "share_pct": 0.49541989372558315
+    },
+    {
+      "status": "interrupted",
+      "runs": 1,
+      "runtime_s": 3.6819187499932013,
+      "epochs": 0.0,
+      "energy_kwh": 7.841485349105644e-06,
+      "emissions_kg": 1.704817329749058e-06,
+      "share_pct": 0.025090118392603784
+    }
+  ],
+  "sensitivity": {
+    "low_kwh": 0.018095355340728942,
+    "high_kwh": 0.04492238613368666,
+    "low_kg": 0.0033092968177933124,
+    "high_kg": 0.006822564770439056
+  },
+  "uniform_130_96_kg": 0.00409292975525216,
+  "comparison": [
+    {
+      "series": "B",
+      "delta_f1": 0.023393888495533588,
+      "energy_change_pct": -31.72635502167721,
+      "delta_kg": -1.6572847060782197e-05,
+      "kg_per_f1_unit": -0.0007084263509226489,
+      "g_per_percentage_point": -0.0070842635092264895
+    },
+    {
+      "series": "Replay",
+      "delta_f1": 0.023393888495533588,
+      "energy_change_pct": -23.628592759223068,
+      "delta_kg": -9.009419292055775e-06,
+      "kg_per_f1_unit": -0.0003851185019444661,
+      "g_per_percentage_point": -0.003851185019444661
+    }
+  ],
+  "waste": {
+    "all_training": {
+      "runs": 176,
+      "runtime_s": 4047.11371687707,
+      "epochs": 1207.0,
+      "energy_kwh": 0.025337388905811276,
+      "emissions_kg": 0.004098586583759122,
+      "share_pct": 81.0711311829151
+    },
+    "failed_training": {
+      "runs": 1,
+      "runtime_s": 3.6819187499932013,
+      "epochs": 0.0,
+      "energy_kwh": 7.841485349105644e-06,
+      "emissions_kg": 1.704817329749058e-06,
+      "share_pct": 0.025090118392603784
+    },
+    "all_failures": {
+      "runs": 9,
+      "runtime_s": 15.9922405379842,
+      "epochs": 0.0,
+      "energy_kwh": 0.00016267645972092162,
+      "emissions_kg": 2.1982104781032738e-05,
+      "share_pct": 0.5205100121181868
+    },
+    "unreported_training": {
+      "runs": 54,
+      "runtime_s": 1052.351777857,
+      "epochs": 476.0,
+      "energy_kwh": 0.01312634527644402,
+      "emissions_kg": 0.001719026177403109,
+      "share_pct": 41.99989445695244
+    },
+    "local_unreported_training": {
+      "runs": 24,
+      "runtime_s": 993.210621459,
+      "epochs": 196.0,
+      "energy_kwh": 0.00951826845564875,
+      "emissions_kg": 0.0012465124369517603,
+      "share_pct": 30.455260937527726
+    },
+    "flagged_training": {
+      "runs": 55,
+      "runtime_s": 1056.033696606993,
+      "epochs": 476.0,
+      "energy_kwh": 0.013134186761793124,
+      "emissions_kg": 0.001720730994732858,
+      "share_pct": 42.02498457534504
+    },
+    "training_only_ratio_pct": 51.837175529877605,
+    "including_nontraining_failures_pct": 52.44826838931705,
+    "brief_ratio_pct": 52.44826838931705,
+    "waste_pct": 52.44826838931705
+  },
+  "by_scaling": [
+    {
+      "scaling": "data",
+      "runs": 111,
+      "runtime_s": 695.5649240279552,
+      "epochs": 0.0,
+      "energy_kwh": 0.004732887433035906,
+      "emissions_kg": 0.0007656315074164249,
+      "share_pct": 15.143649544315132
+    },
+    {
+      "scaling": "fixed",
+      "runs": 102,
+      "runtime_s": 116.54336048999994,
+      "epochs": 53.0,
+      "energy_kwh": 0.0012329851268298594,
+      "emissions_kg": 0.00017478611274096808,
+      "share_pct": 3.945138125139661
+    },
+    {
+      "scaling": "training",
+      "runs": 145,
+      "runtime_s": 4043.2821383690703,
+      "epochs": 1154.0,
+      "energy_kwh": 0.02528740901658628,
+      "emissions_kg": 0.004092041217466217,
+      "share_pct": 80.91121233054521
+    }
+  ],
+  "scenarios": [
+    {
+      "dataset_factor": 1,
+      "relative_epochs": 1.0,
+      "relative_training_runs": 1,
+      "energy_kwh": 0.03125328157645205,
+      "emissions_kg": 0.00503245883762361,
+      "fixed_kwh": 0.0012329851268298594,
+      "data_kwh": 0.004732887433035906,
+      "training_kwh": 0.02528740901658628
+    },
+    {
+      "dataset_factor": 10,
+      "relative_epochs": 1.0,
+      "relative_training_runs": 1,
+      "energy_kwh": 0.3014359496230517,
+      "emissions_kg": 0.04875151336156739,
+      "fixed_kwh": 0.0012329851268298594,
+      "data_kwh": 0.04732887433035905,
+      "training_kwh": 0.2528740901658628
+    },
+    {
+      "dataset_factor": 100,
+      "relative_epochs": 1.0,
+      "relative_training_runs": 1,
+      "energy_kwh": 3.0032626300890484,
+      "emissions_kg": 0.4859420586010052,
+      "fixed_kwh": 0.0012329851268298594,
+      "data_kwh": 0.47328874330359055,
+      "training_kwh": 2.528740901658628
+    },
+    {
+      "dataset_factor": 10,
+      "relative_epochs": 1.2,
+      "relative_training_runs": 2,
+      "energy_kwh": 0.6554596758552597,
+      "emissions_kg": 0.10604009040609443,
+      "fixed_kwh": 0.0012329851268298594,
+      "data_kwh": 0.04732887433035905,
+      "training_kwh": 0.6068978163980707
+    },
+    {
+      "dataset_factor": 100,
+      "relative_epochs": 1.2,
+      "relative_training_runs": 2,
+      "energy_kwh": 6.543499892411128,
+      "emissions_kg": 1.0588278290462756,
+      "fixed_kwh": 0.0012329851268298594,
+      "data_kwh": 0.47328874330359055,
+      "training_kwh": 6.068978163980708
+    }
+  ]
+}
